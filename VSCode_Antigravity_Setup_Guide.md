@@ -1,76 +1,76 @@
-# VS Code में Google Antigravity सेटअप और उपयोग गाइड (Git Bash & Windows)
+# Google Antigravity Setup & Usage Guide in VS Code (Windows & Git Bash)
 
-यह दस्तावेज़ हमारे अब तक के संपूर्ण सेटअप और उपयोग प्रक्रिया का एक व्यवस्थित (structured) और इंडेक्स किया हुआ संदर्भ है, ताकि आप भविष्य में भी इसे बिना किसी परेशानी के दोहरा सकें या प्रोजेक्ट में उपयोग कर सकें।
-
----
-
-## विषय सूची (Table of Contents)
-
-1. [परिचय (Overview)](#1-परचय-overview)
-2. [आवश्यकताएं (Prerequisites)](#2-आवशयकतए-prerequisites)
-3. [VS Code में UI के माध्यम से इंस्टॉलेशन](#3-vs-code-म-ui-क-मधयम-स-इसटलशन)
-4. [Windows Git Bash टर्मिनल के माध्यम से CLI इंस्टॉलेशन](#4-windows-git-bash-टरमनल-क-मधयम-स-cli-इसटलशन)
-   - [4.1 Antigravity CLI (agy.exe) डाउनलोड और इंस्टॉल करें](#41-antigravity-cli-agyexe-डउनलड-और-इसटल-कर)
-   - [4.2 Git Bash के लिए PATH सेट करें](#42-git-bash-क-लए-path-सट-कर)
-   - [4.3 VS Code एक्सटेंशन इंस्टॉल करें](#43-vs-code-एकसटशन-इसटल-कर)
-5. [ऑथेंटिकेशन और अकाउंट वेरिफिकेशन (Login & Verification)](#5-ऑथटकेशन-और-अकउट-वरफकशन-login--verification)
-   - [5.1 लॉग-इन प्रक्रिया](#51-लग-इन-परकरय)
-   - [5.2 पर्सनल प्लान अकाउंट वेरिफिकेशन](#52-परसनल-पलन-अकउट-वरफकशन)
-6. [सॉफ्टवेयर और मोबाइल ऐप डेवलपमेंट में उपयोग](#6-सफटवयर-और-मबइल-ऐप-डवलपमट-म-उपयग)
-7. [सामान्य त्रुटियां और उनके समाधान (Troubleshooting)](#7-समनय-तरटय-और-उनक-समधन-troubleshooting)
-8. [उपयोगी कीबोर्ड शॉर्टकट्स (Keyboard Shortcuts)](#8-उपयग-कबरड-शरटकटस-keyboard-shortcuts)
+This document provides a well-structured and indexed reference covering the complete setup, authentication, and usage workflow for **Google Antigravity** inside **Visual Studio Code** using **Git Bash on Windows**.
 
 ---
 
-## 1. परिचय (Overview)
+## Table of Contents
 
-**Google Antigravity** एक AI-एजेंट प्लेटफॉर्म है जो सीधे आपके VS Code और टर्मिनल में रहकर आपके प्रोजेक्ट की फ़ाइलों, कोडबेस और कमांड्स को समझता है। यह सॉफ्टवेयर और मोबाइल ऐप डेवलपमेंट (जैसे React Native, Flutter, Python, Web) में कोड लिखने, एरर फिक्स करने और टर्मिनल कमांड्स चलाने में मदद करता है।
-
----
-
-## 2. आवश्यकताएं (Prerequisites)
-
-- **ऑपरेटिंग सिस्टम:** Windows 10/11 (Git Bash टर्मिनल के साथ)
-- **कोड एडिटर:** Visual Studio Code (वर्ज़न 1.90 या उससे नया)
-- **अकाउंट:** व्यक्तिगत Google अकाउंट (`@gmail.com`)
-
----
-
-## 3. VS Code में UI के माध्यम से इंस्टॉलेशन
-
-यदि आप ग्राफिकल इंटरफ़ेस से इंस्टॉल करना चाहते हैं:
-1. VS Code खोलें और बाईं ओर **Extensions** आइकन पर क्लिक करें (`Ctrl + Shift + X`)।
-2. सर्च बार में **Google Antigravity** लिखें और **Install** पर क्लिक करें।
-3. बाईं ओर Activity Bar में बने **Antigravity आइकन** पर क्लिक करके साइन-इन करें।
+1. [Overview](#1-overview)
+2. [Prerequisites](#2-prerequisites)
+3. [GUI Installation via VS Code](#3-gui-installation-via-vs-code)
+4. [CLI Installation via Windows Git Bash Terminal](#4-cli-installation-via-windows-git-bash-terminal)
+   - [4.1 Download and Install Antigravity CLI (`agy.exe`)](#41-download-and-install-antigravity-cli-agyexe)
+   - [4.2 Configure Environment `PATH` for Git Bash](#42-configure-environment-path-for-git-bash)
+   - [4.3 Install the Official VS Code Extension](#43-install-the-official-vs-code-extension)
+5. [Authentication and Account Verification](#5-authentication-and-account-verification)
+   - [5.1 Login & OAuth Code Exchange](#51-login--oauth-code-exchange)
+   - [5.2 Personal Plan Account Verification](#52-personal-plan-account-verification)
+6. [Using Antigravity for Software & Mobile App Development](#6-using-antigravity-for-software--mobile-app-development)
+7. [Troubleshooting Common Errors](#7-troubleshooting-common-errors)
+8. [Useful Keyboard Shortcuts](#8-useful-keyboard-shortcuts)
 
 ---
 
-## 4. Windows Git Bash टर्मिनल के माध्यम से CLI इंस्टॉलेशन
+## 1. Overview
 
-VS Code के इंटीग्रेटेड Git Bash टर्मिनल (`Ctrl + ~`) के ज़रिए पूरा सेटअप करने के चरण:
+**Google Antigravity** is an AI-agent platform that integrates directly into VS Code and your terminal. It understands your project files, codebase, and shell environment to help build, debug, and manage software and mobile applications (such as React Native, Flutter, Android, Python, and Web projects).
 
-### 4.1 Antigravity CLI (agy.exe) डाउनलोड और इंस्टॉल करें
-Windows पर Git Bash के अंदर Windows-आधारित `.cmd` इंस्टॉलर चलाने के लिए यह कमांड चलाएं:
+---
+
+## 2. Prerequisites
+
+- **Operating System:** Windows 10 or Windows 11 with **Git Bash** installed
+- **Code Editor:** Visual Studio Code (version 1.90 or newer)
+- **Account:** A personal Google Account (`@gmail.com`)
+
+---
+
+## 3. GUI Installation via VS Code
+
+If you prefer installing through the graphical interface:
+1. Open VS Code and click the **Extensions** icon in the Activity Bar (`Ctrl + Shift + X`).
+2. Search for **Google Antigravity** and click **Install**.
+3. Click the **Antigravity** icon in the left sidebar and sign in with your Google Account.
+
+---
+
+## 4. CLI Installation via Windows Git Bash Terminal
+
+Follow these steps inside the VS Code integrated **Git Bash** terminal (`Ctrl + ~`):
+
+### 4.1 Download and Install Antigravity CLI (`agy.exe`)
+Because Git Bash runs on Windows, execute the Windows `.cmd` installer via `cmd.exe`:
 
 ```bash
 curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && cmd.exe //c install.cmd && rm install.cmd
 ```
-*यह कमांड `C:\Users\<Username>\AppData\Local\agy\bin\agy.exe` पर बाइनरी इंस्टॉल कर देती है।*
+*This installs the CLI binary to `C:\Users\<Username>\AppData\Local\agy\bin\agy.exe`.*
 
-### 4.2 Git Bash के लिए PATH सेट करें
-`agy` कमांड को हर टर्मिनल सेशन में उपलब्ध कराने के लिए इसे `.bashrc` फ़ाइल में जोड़ें:
+### 4.2 Configure Environment `PATH` for Git Bash
+Add the installation directory to your `~/.bashrc` file so the `agy` command is available in every Git Bash session:
 
 ```bash
 echo 'export PATH="$HOME/AppData/Local/agy/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ```
 
-इंस्टॉलेशन जांचने के लिए वर्ज़न चेक करें:
+Verify the installation:
 ```bash
 agy --version
 ```
 
-### 4.3 VS Code एक्सटेंशन इंस्टॉल करें
-टर्मिनल से ही आधिकारिक एक्सटेंशन जोड़ने के लिए चलाएं:
+### 4.3 Install the Official VS Code Extension
+Install the VS Code extension directly from the terminal:
 
 ```bash
 code --install-extension Google.google-antigravity
@@ -78,51 +78,51 @@ code --install-extension Google.google-antigravity
 
 ---
 
-## 5. ऑथेंटिकेशन और अकाउंट वेरिफिकेशन (Login & Verification)
+## 5. Authentication and Account Verification
 
-### 5.1 लॉग-इन प्रक्रिया
-1. अपने प्रोजेक्ट फ़ोल्डर में जाकर टर्मिनल में चलाएं:
+### 5.1 Login & OAuth Code Exchange
+1. Navigate to your project folder in the terminal and launch Antigravity:
    ```bash
    agy
    ```
-2. स्क्रीन पर `1. Continue with Google` विकल्प चुनने के लिए **`Enter`** दबाएं।
-3. ब्राउज़र खुलने पर अपने Google अकाउंट से लॉग-इन करें।
-4. ब्राउज़र पर दिखने वाले ऑथेंटिकेशन कोड को कॉपी करें।
-5. VS Code टर्मिनल में नीचे स्क्रॉल करें (`Shift + Down Arrow`), यदि बॉक्स में कोई पुराना टेक्स्ट हो तो उसे `Backspace` से साफ करें, नया कोड पेस्ट करें (**Right-click -> Paste** या `Shift + Insert`), और **`Enter`** दबाएं।
+2. Press **`Enter`** to select **`1. Continue with Google`**.
+3. Sign in with your Google Account in the browser window that opens.
+4. Copy the authorization code displayed on the callback page.
+5. Return to the VS Code terminal, scroll down if needed (`Shift + Down Arrow`), clear any pre-filled/stale text using `Backspace`, paste the fresh code (**Right-click -> Paste** or `Shift + Insert`), and press **`Enter`**.
 
-### 5.2 पर्सनल प्लान अकाउंट वेरिफिकेशन
-1. पहली बार व्यक्तिगत प्लान (Antigravity Starter Quota) उपयोग करने पर टर्मिनल में एक वेरिफिकेशन लिंक दिखाई देगा।
-2. उस लिंक पर **`Ctrl + Click`** करके ब्राउज़र में खोलें और वेरिफिकेशन पूरा करें।
-3. वापस टर्मिनल में आकर नीचे **`Retry`** विकल्प चुनें और **`Enter`** दबाएं।
+### 5.2 Personal Plan Account Verification
+1. On first use of a personal plan (*Antigravity Starter Quota*), the terminal may display an account verification URL.
+2. **`Ctrl + Click`** the link to open it in your browser and complete the verification steps.
+3. Return to the terminal, select **`Retry`**, and press **`Enter`**.
 
 ---
 
-## 6. सॉफ्टवेयर और मोबाइल ऐप डेवलपमेंट में उपयोग
+## 6. Using Antigravity for Software & Mobile App Development
 
-- **प्रोजेक्ट स्कैन और अनुमति (Permission):** जब आप `agy` चलाकर कोई सवाल पूछते हैं (जैसे प्रोजेक्ट फ़ोल्डर जांचना), तो एजेंट टर्मिनल कमांड चलाने की अनुमति मांगता है। **`1. Yes, run command`** चुनने के लिए `Enter` दबाएं (या बार-बार अनुमति से बचने के लिए विकल्प `2` चुनें)।
-- **नया फ़ीचर या स्क्रीन बनाना:** चैट प्रॉम्प्ट में स्पष्ट निर्देश दें, जैसे:
+- **Workspace Permissions:** When you send your first prompt (e.g., asking the agent to inspect your project directory), Antigravity will request permission to run shell commands. Press **`Enter`** to select **`1. Yes, run command`**, or select **`2. Yes, and always allow in this conversation...`** to avoid repeated prompts.
+- **Generating Features & Screens:** Enter clear, specific instructions in the chat prompt, for example:
   > `Create a React Native login screen with email and password validation`
-- **टर्मिनल एरर फिक्स करना:** चैट में `@terminal` लिखकर एजेंट को टर्मिनल आउटपुट पढ़ने और एरर ठीक करने के लिए कहें।
-- **कोड बदलाव रिव्यू करना:** एजेंट द्वारा सुझाए गए बदलावों (Inline Diff) को जांचें और `Alt + Enter` से Accept करें।
+- **Debugging Terminal Errors:** Mention `@terminal` in the chat so the agent can read recent terminal output and resolve errors automatically.
+- **Reviewing Code Changes:** Inspect proposed edits via the **Inline Diff** view and press **`Alt + Enter`** to accept changes.
 
 ---
 
-## 7. सामान्य त्रुटियां और उनके समाधान (Troubleshooting)
+## 7. Troubleshooting Common Errors
 
-| त्रुटि (Error) | कारण (Cause) | समाधान (Solution) |
+| Error / Issue | Root Cause | Resolution |
 | :--- | :--- | :--- |
-| `curl: (23) Failure writing output` या HTML पेज डाउनलोड होना | गलत URL या Windows में Linux `.sh` स्क्रिप्ट चलाना | Windows के लिए `.cmd` स्क्रिप्ट का उपयोग करें (भाग 4.1 देखें)। |
-| `agy: command not found` | इंस्टॉलेशन फ़ोल्डर `PATH` में नहीं जुड़ा है | `~/.bashrc` में `$HOME/AppData/Local/agy/bin` जोड़ें और `source ~/.bashrc` चलाएं। |
-| `oauth2: "invalid_grant" "Bad Request"` | कोड एक्सपायर हो गया है या दो बार पेस्ट हो गया है | `Enter` दबाकर वापस जाएं, नया कोड जनरेट करें, बॉक्स साफ करें और एक बार पेस्ट करके तुरंत `Enter` दबाएं। |
-| टर्मिनल में कोड पेस्ट करने का बॉक्स नहीं दिख रहा | टर्मिनल की ऊंचाई कम होने से लाइनें नीचे छिपी हैं | टर्मिनल बॉर्डर को ऊपर खींचें या `Shift + Down Arrow` दबाएं। |
+| `curl: (23) Failure writing output` or HTML downloaded | Incorrect URL or running the Linux `.sh` installer on Windows | Use the Windows `.cmd` installer command via `cmd.exe //c` (see Section 4.1). |
+| `agy: command not found` | Binary folder is missing from Git Bash `PATH` | Append `$HOME/AppData/Local/agy/bin` to `~/.bashrc` and run `source ~/.bashrc`. |
+| `oauth2: "invalid_grant" "Bad Request"` | Authorization code expired or was pasted twice | Press any key to return, generate a fresh code, clear the input box completely, paste once, and press `Enter` immediately. |
+| Authorization input box not visible | Terminal panel height is too small | Drag the top border of the terminal panel upward or press `Shift + Down Arrow`. |
 
 ---
 
-## 8. उपयोगी कीबोर्ड शॉर्टकट्स (Keyboard Shortcuts)
+## 8. Useful Keyboard Shortcuts
 
-- **`Ctrl + ~` (या `Ctrl + J`):** VS Code में टर्मिनल खोलें/बंद करें।
-- **`Ctrl + L`:** Antigravity चैट खोलें या सेलेक्ट किए गए कोड को चैट में भेजें।
-- **`Ctrl + Shift + L`:** नई बातचीत (New Conversation) शुरू करें।
-- **`Ctrl + Alt + L`:** टर्मिनल आउटपुट को चैट में अटैच करें।
-- **`Alt + Enter`:** एजेंट द्वारा सुझाए गए कोड बदलाव को Accept करें।
-- **`Shift + Insert`:** Git Bash टर्मिनल में क्लिपबोर्ड से टेक्स्ट पेस्ट करें।
+- **`Ctrl + ~` (or `Ctrl + J`):** Toggle the integrated terminal in VS Code.
+- **`Ctrl + L`:** Open Antigravity chat or send selected code to chat.
+- **`Ctrl + Shift + L`:** Start a new Antigravity conversation.
+- **`Ctrl + Alt + L`:** Attach recent terminal output to chat.
+- **`Alt + Enter`:** Accept code changes suggested by the agent.
+- **`Shift + Insert`:** Paste clipboard contents into the Git Bash terminal.
